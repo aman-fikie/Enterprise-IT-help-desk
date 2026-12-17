@@ -1,0 +1,12 @@
+/* ============================================
+   RECENT TICKETS — Link & Submitter Text
+   ============================================ */
+.ticket-link {
+  color: #417ca3 !important;
+}
+.ticket-submitter {
+  color: #8c8c8c;
+}
+.dark .ticket-submitter {
+  color: #6894b3;
+}

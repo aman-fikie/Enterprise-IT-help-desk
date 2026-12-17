@@ -1,0 +1,22 @@
+/* ============================================
+   STAT CARD — Accent Bar
+   ============================================ */
+.stat-card-accent { position: relative; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.dark .stat-card-accent {
+  background: linear-gradient(145deg, #102235 0%, #0f2232 100%) !important;
+  border: 1px solid rgba(65, 124, 163, 0.06) !important;
+}
+.stat-card-accent::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #417ca3, #5a9bc4, #417ca3);
+  border-radius: 14px 14px 0 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.stat-card-accent:hover::before { opacity: 1; }
+.dark .stat-card-accent:hover {
+  border-color: rgba(65, 124, 163, 0.12) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 1px rgba(65, 124, 163, 0.1) !important;
+}

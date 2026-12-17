@@ -1,0 +1,25 @@
+/* ============================================
+   REPLY ITEM — Staff & Customer Variants
+   ============================================ */
+.reply-item {
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.reply-item--staff {
+  background: rgba(65, 124, 163, 0.05);
+  border: 1px solid rgba(65, 124, 163, 0.18);
+}
+.reply-item--customer {
+  background: #ffffff;
+  border: 1px solid #f0f0f0;
+}
+.dark .reply-item--staff {
+  background: rgba(65, 124, 163, 0.08);
+  border: 1px solid rgba(65, 124, 163, 0.15);
+}
+.dark .reply-item--customer {
+  background: #102235;
+  border: 1px solid rgba(65, 124, 163, 0.06);
+}

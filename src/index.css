@@ -1,0 +1,393 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f0f4f8;
+  color: #0f172a;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#root { min-height: 100vh; }
+
+html { scroll-behavior: smooth; }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #8fb8d4; }
+.dark ::-webkit-scrollbar-thumb { background: #1e3547; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #4a7590; }
+
+/* ============================================
+   SELECTION
+   ============================================ */
+::selection { background: rgba(65, 124, 163, 0.25); color: #0f172a; }
+.dark ::selection { background: rgba(65, 124, 163, 0.3); color: #e8f1f8; }
+
+/* ============================================
+   DARK BACKGROUND
+   ============================================ */
+.dark body, .dark #root { background: #07111f; }
+.dark .ant-layout { background: #07111f !important; }
+.dark .ant-layout-content { background: #07111f !important; }
+
+/* ============================================
+   PAGE TRANSITION
+   ============================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-animate { animation: fadeInUp 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ============================================
+   GLOBAL — Card Effects
+   ============================================ */
+.ant-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+.dark .ant-card {
+  border: 1px solid rgba(65, 124, 163, 0.06) !important;
+  background: linear-gradient(145deg, #102235 0%, #0f2232 100%) !important;
+}
+.dark .ant-card:hover {
+  border-color: rgba(65, 124, 163, 0.12) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(65, 124, 163, 0.06) !important;
+}
+.dark .ant-card-head {
+  border-bottom: 1px solid rgba(65, 124, 163, 0.06) !important;
+  background: transparent !important;
+}
+.dark .ant-card-head-title,
+.dark .ant-card-extra { color: #e8f1f8 !important; }
+.ant-card-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(65, 124, 163, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+.dark .ant-card-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(65, 124, 163, 0.1) !important;
+}
+
+/* ============================================
+   GLOBAL — Table
+   ============================================ */
+.ant-table-tbody > tr { transition: background-color 0.2s ease; }
+.dark .ant-table { background: #102235 !important; }
+.dark .ant-table-thead > tr > th {
+  background: linear-gradient(180deg, #102235 0%, #0e1e2e 100%) !important;
+  border-bottom: 2px solid rgba(65, 124, 163, 0.08) !important;
+  color: #8fb8d4 !important;
+}
+.dark .ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(65, 124, 163, 0.04) !important;
+  color: #e8f1f8 !important;
+}
+.dark .ant-table-tbody > tr:hover > td {
+  background: rgba(65, 124, 163, 0.06) !important;
+}
+.dark .ant-table-wrapper {
+  border: 1px solid rgba(65, 124, 163, 0.06);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.dark .ant-table-cell-row-hover { background: rgba(65, 124, 163, 0.06) !important; }
+
+/* ============================================
+   GLOBAL — Button
+   ============================================ */
+.ant-btn-primary {
+  background: linear-gradient(135deg, #417ca3 0%, #3a6f94 100%) !important;
+  box-shadow: 0 2px 8px rgba(65, 124, 163, 0.3) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #5a9bc4 0%, #417ca3 100%) !important;
+  box-shadow: 0 4px 16px rgba(65, 124, 163, 0.4) !important;
+  transform: translateY(-1px);
+}
+.dark .ant-btn-primary {
+  background: linear-gradient(135deg, #417ca3 0%, #3a6f94 100%) !important;
+  box-shadow: 0 2px 8px rgba(65, 124, 163, 0.2), 0 0 16px rgba(65, 124, 163, 0.1) !important;
+}
+.dark .ant-btn-primary:hover {
+  background: linear-gradient(135deg, #5a9bc4 0%, #417ca3 100%) !important;
+  box-shadow: 0 4px 16px rgba(65, 124, 163, 0.35), 0 0 24px rgba(65, 124, 163, 0.15) !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Mode Inputs
+   (excluded from auth login form — handled by LoginPage.css)
+   ============================================ */
+.dark .ant-input,
+.dark .ant-input-affix-wrapper,
+.dark .ant-select-selector,
+.dark .ant-picker {
+  background: #0c1a28 !important;
+  border-color: #1e3547 !important;
+  color: #e8f1f8 !important;
+}
+.dark .ant-input::placeholder,
+.dark .ant-input-affix-wrapper .ant-input::placeholder { color: #4a7590 !important; }
+.dark .ant-input:focus,
+.dark .ant-input-focused,
+.dark .ant-input-affix-wrapper-focused,
+.dark .ant-select-focused .ant-select-selector {
+  border-color: rgba(65, 124, 163, 0.4) !important;
+  box-shadow: 0 0 0 2px rgba(65, 124, 163, 0.12), 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Login form inputs need custom dark styling — override globals.
+   Inset navy surface (#0a1727) matching the dark theme family — never brighter. */
+.dark .login-form .ant-input,
+.dark .login-form .ant-input-affix-wrapper {
+  background: #0a1727 !important;
+  border-color: rgba(90, 155, 196, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+.dark .login-form .ant-input::placeholder,
+.dark .login-form .ant-input-affix-wrapper .ant-input::placeholder {
+  color: rgba(148, 163, 184, 0.6) !important;
+}
+.dark .login-form .ant-input:focus,
+.dark .login-form .ant-input-focused,
+.dark .login-form .ant-input-affix-wrapper-focused,
+.dark .login-form .ant-input-affix-wrapper:has(.login-input):focus-within {
+  border-color: rgba(90, 155, 196, 0.3) !important;
+  background: #0c1c30 !important;
+  box-shadow: 0 0 0 3px rgba(65, 124, 163, 0.14), 0 5px 18px rgba(65, 124, 163, 0.06) !important;
+}
+
+/* ============================================
+   GLOBAL — Tags
+   ============================================ */
+.ant-tag { font-weight: 500; letter-spacing: 0.01em; border: none; }
+.dark .ant-tag { background: rgba(65, 124, 163, 0.12) !important; color: #8fb8d4 !important; }
+
+/* ============================================
+   GLOBAL — Form Labels
+   ============================================ */
+.ant-form-item-label > label { font-weight: 500; color: #334155; }
+.dark .ant-form-item-label > label { color: #8fb8d4; }
+
+/* ============================================
+   GLOBAL — Dark Modal
+   ============================================ */
+.dark .ant-modal-content {
+  background: linear-gradient(180deg, #102235 0%, #0e1e2e 100%) !important;
+  border: 1px solid rgba(65, 124, 163, 0.08);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+.dark .ant-modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(65, 124, 163, 0.06) !important;
+}
+.dark .ant-modal-title { color: #e8f1f8 !important; }
+.dark .ant-modal-close { color: #6894b3 !important; }
+.dark .ant-modal-close:hover { color: #e8f1f8 !important; }
+.dark .ant-modal-mask { -webkit-backdrop-filter: blur(4px); background: rgba(0, 0, 0, 0.6) !important; backdrop-filter: blur(4px); }
+
+/* ============================================
+   GLOBAL — Dark Dropdown
+   ============================================ */
+.dark .ant-dropdown-menu {
+  background: linear-gradient(180deg, #102235 0%, #0e1e2e 100%) !important;
+  border: 1px solid rgba(65, 124, 163, 0.08) !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4) !important;
+}
+.dark .ant-dropdown-menu-item { color: #8fb8d4 !important; }
+.dark .ant-dropdown-menu-item:hover { background: rgba(65, 124, 163, 0.1) !important; color: #e8f1f8 !important; }
+.dark .ant-dropdown-menu-item-danger { color: #ef4444 !important; }
+.dark .ant-dropdown-menu-item-danger:hover { background: rgba(239, 68, 68, 0.1) !important; }
+.dark .ant-dropdown-menu-divider { background: rgba(65, 124, 163, 0.06) !important; }
+
+/* ============================================
+   GLOBAL — Dark Pagination
+   ============================================ */
+.dark .ant-pagination-item { background: #102235 !important; border-color: #1e3547 !important; }
+.dark .ant-pagination-item a { color: #8fb8d4 !important; }
+.dark .ant-pagination-item:hover { border-color: rgba(65, 124, 163, 0.3) !important; }
+.dark .ant-pagination-item-active { background: #417ca3 !important; border-color: #417ca3 !important; }
+.dark .ant-pagination-item-active a { color: #ffffff !important; }
+.dark .ant-pagination-prev button,
+.dark .ant-pagination-next button { color: #6894b3 !important; }
+
+/* ============================================
+   GLOBAL — Dark Tabs
+   ============================================ */
+.dark .ant-tabs-tab { color: #6894b3 !important; }
+.dark .ant-tabs-tab:hover { color: #8fb8d4 !important; }
+.dark .ant-tabs-tab-active .ant-tabs-tab-btn { color: #e8f1f8 !important; }
+.dark .ant-tabs-ink-bar { background: #417ca3 !important; }
+.dark .ant-tabs-nav::before { border-bottom-color: rgba(65, 124, 163, 0.06) !important; }
+
+/* ============================================
+   GLOBAL — Dark Breadcrumb
+   ============================================ */
+.dark .ant-breadcrumb { color: #6894b3 !important; }
+.dark .ant-breadcrumb a { color: #8fb8d4 !important; }
+.dark .ant-breadcrumb-separator { color: #4a7590 !important; }
+
+/* ============================================
+   GLOBAL — Dark Progress
+   ============================================ */
+.dark .ant-progress-bg { background: linear-gradient(90deg, #417ca3, #5a9bc4) !important; }
+
+/* ============================================
+   GLOBAL — Dark Drawer
+   ============================================ */
+.dark .ant-drawer-content { background: #0c1a28 !important; }
+.dark .ant-drawer-header { background: transparent !important; border-bottom: 1px solid rgba(65, 124, 163, 0.06) !important; }
+.dark .ant-drawer-title { color: #e8f1f8 !important; }
+.dark .ant-drawer-close { color: #6894b3 !important; }
+
+/* ============================================
+   GLOBAL — Dark Message / Notification
+   ============================================ */
+.dark .ant-message-notice-content { background: #182c3e !important; color: #e8f1f8 !important; border: 1px solid rgba(65, 124, 163, 0.08); }
+.dark .ant-notification-notice { background: linear-gradient(180deg, #102235 0%, #0e1e2e 100%) !important; border: 1px solid rgba(65, 124, 163, 0.08); }
+.dark .ant-notification-notice-message { color: #e8f1f8 !important; }
+.dark .ant-notification-notice-description { color: #8fb8d4 !important; }
+
+/* ============================================
+   GLOBAL — Dark Form
+   ============================================ */
+.dark .ant-form-item-explain-error { color: #f87171 !important; }
+.dark .ant-form-item-explain-success { color: #4ade80 !important; }
+
+/* ============================================
+   GLOBAL — Dark Descriptions
+   ============================================ */
+.dark .ant-descriptions-view {
+  border-color: rgba(65, 124, 163, 0.08) !important;
+}
+.dark .ant-descriptions-item-label {
+  background: rgba(17, 24, 39, 0.5) !important;
+  color: #8fb8d4 !important;
+}
+.dark .ant-descriptions-item-content {
+  color: #e8f1f8 !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Empty
+   ============================================ */
+.dark .ant-empty-description {
+  color: #6894b3 !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Tooltip
+   ============================================ */
+.dark .ant-tooltip-inner {
+  background: #182c3e !important;
+  color: #e8f1f8 !important;
+}
+.dark .ant-tooltip-arrow::before {
+  background: #182c3e !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Popconfirm / Popover
+   ============================================ */
+.dark .ant-popover-inner {
+  background: #102235 !important;
+}
+.dark .ant-popover-inner-content {
+  color: #e8f1f8 !important;
+}
+.dark .ant-popconfirm .ant-popconfirm-description {
+  color: #8fb8d4 !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Switch
+   ============================================ */
+.dark .ant-switch {
+  background: #1e3547 !important;
+}
+.dark .ant-switch-checked {
+  background: #417ca3 !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Divider
+   ============================================ */
+.dark .ant-divider {
+  border-color: rgba(65, 124, 163, 0.08) !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Spin
+   ============================================ */
+.dark .ant-spin-text {
+  color: #8fb8d4 !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Badge
+   ============================================ */
+.dark .ant-badge-count {
+  box-shadow: 0 0 0 2px #0c1a28;
+}
+
+/* ============================================
+   GLOBAL — Dark TextArea
+   ============================================ */
+.dark .ant-input textarea {
+  background: #0c1a28 !important;
+  border-color: #1e3547 !important;
+  color: #e8f1f8 !important;
+}
+.dark .ant-input textarea::placeholder {
+  color: #4a7590 !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Select Dropdown
+   ============================================ */
+.dark .ant-select-dropdown {
+  background: #102235 !important;
+  border: 1px solid rgba(65, 124, 163, 0.08) !important;
+}
+.dark .ant-select-item {
+  color: #8fb8d4 !important;
+}
+.dark .ant-select-item-option-active {
+  background: rgba(65, 124, 163, 0.1) !important;
+}
+.dark .ant-select-item-option-selected {
+  background: rgba(65, 124, 163, 0.15) !important;
+  color: #e8f1f8 !important;
+}
+
+/* ============================================
+   GLOBAL — Dark Result
+   ============================================ */
+.dark .ant-result-title {
+  color: #e8f1f8 !important;
+}
+.dark .ant-result-subtitle {
+  color: #8fb8d4 !important;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .reply-item,
+  .ticket-status-cell,
+  .ticket-status-control {
+    transition: none !important;
+  }
+}

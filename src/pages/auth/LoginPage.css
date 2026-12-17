@@ -1,0 +1,523 @@
+﻿/* ============================================
+   LOGIN PAGE — Premium Enterprise Dark/Light
+   ============================================ */
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* ============================================
+   BRAND ICON
+   ============================================ */
+.login-brand-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #417ca3, #2d6a8f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(65, 124, 163, 0.3);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.login-brand-icon:hover {
+  transform: translateY(-2px);
+}
+
+.dark .login-brand-icon {
+  background: linear-gradient(145deg, #5a9bc4, #417ca3 45%, #2d6a8f);
+  box-shadow:
+    0 8px 25px rgba(65, 124, 163, 0.28),
+    0 0 40px rgba(65, 124, 163, 0.08);
+}
+
+.dark .login-brand-icon:hover {
+  box-shadow:
+    0 12px 32px rgba(65, 124, 163, 0.35),
+    0 0 50px rgba(65, 124, 163, 0.12);
+}
+
+/* ============================================
+   HEADER — Typography
+   ============================================ */
+.login-header {
+  text-align: center;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.auth-title {
+  margin: 0 0 6px 0 !important;
+  font-weight: 700 !important;
+  font-size: 24px !important;
+  letter-spacing: -0.3px !important;
+  color: #0f172a !important;
+  transition: color 0.35s ease;
+}
+
+.dark .auth-title { color: #f1f5f9 !important; }
+
+.auth-subtitle {
+  font-size: 14px;
+  color: rgba(15, 23, 42, 0.5);
+  transition: color 0.35s ease;
+}
+
+.dark .auth-subtitle { color: #94a3b8; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.login-footer {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.auth-footer-text {
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.35);
+  transition: color 0.35s ease;
+}
+
+.dark .auth-footer-text { color: #64748b; }
+
+/* ============================================
+   FORM — Layout
+   ============================================ */
+.login-form .ant-form-item {
+  margin-bottom: 20px;
+}
+.login-form-item--actions {
+  margin-bottom: 16px !important;
+}
+.login-form-item--submit {
+  margin-bottom: 0 !important;
+}
+
+.login-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ============================================
+   CHECKBOX
+   ============================================ */
+.login-checkbox {
+  color: rgba(15, 23, 42, 0.55) !important;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.login-checkbox:hover {
+  color: rgba(15, 23, 42, 0.7) !important;
+}
+
+.login-checkbox .ant-checkbox-inner {
+  transition: all 0.2s ease;
+}
+
+.dark .login-checkbox {
+  color: #94a3b8 !important;
+}
+
+.dark .login-checkbox:hover {
+  color: #b0bec5 !important;
+}
+
+.dark .login-checkbox .ant-checkbox-inner {
+  background: #0a1727;
+  border-color: rgba(90, 155, 196, 0.24);
+}
+
+.dark .login-checkbox:hover .ant-checkbox-inner {
+  border-color: rgba(90, 155, 196, 0.45);
+}
+
+.dark .login-checkbox .ant-checkbox-checked .ant-checkbox-inner {
+  background: #417ca3;
+  border-color: #417ca3;
+}
+
+.dark .login-checkbox .ant-checkbox-checked::after {
+  border-color: #ffffff;
+}
+
+/* ============================================
+   FORGOT PASSWORD
+   ============================================ */
+.login-forgot-link {
+  color: #417ca3;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.login-forgot-link:hover {
+  color: #2d6a8f;
+}
+
+.dark .login-forgot-link {
+  color: #5a9bc4;
+}
+
+.dark .login-forgot-link:hover {
+  color: #7bb5d8;
+}
+
+/* ============================================
+   INPUTS — Base (light)
+   ============================================ */
+.login-input {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+  border-radius: 11px !important;
+  height: 48px !important;
+  transition:
+    border-color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.login-input::placeholder {
+  color: rgba(15, 23, 42, 0.35) !important;
+}
+
+.login-input-icon {
+  color: #64748b !important;
+  transition: color 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Dark inputs — inset surface from the same navy family as the card
+   (card ≈ #0d1c2d, page #07111f → input sits slightly deeper, never brighter) */
+.dark .login-input {
+  background: #0a1727 !important;
+  border: 1px solid rgba(90, 155, 196, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+
+.dark .login-input::placeholder {
+  color: rgba(148, 163, 184, 0.6) !important;
+}
+
+.dark .login-input-icon {
+  color: rgba(148, 163, 184, 0.75) !important;
+}
+
+/* ============================================
+   INPUT FOCUS — Base (light)
+   ============================================ */
+/* Focus — calm, theme-native: no saturated border.
+   Focus is communicated by a soft ring + gentle surface lift,
+   the border only firms up quietly (resting 0.12 → 0.2). */
+.login-input:focus,
+.login-input-focused {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+  box-shadow:
+    0 0 0 3px rgba(65, 124, 163, 0.1),
+    0 2px 8px rgba(65, 124, 163, 0.06) !important;
+  transform: translateY(-1px);
+}
+
+.login-input:focus::placeholder {
+  color: rgba(15, 23, 42, 0.4) !important;
+}
+
+.login-input:focus .login-input-icon,
+.login-input:focus ~ .login-input-icon,
+.login-input:focus + .ant-input-prefix .login-input-icon {
+  color: #334155 !important;
+}
+
+/* Dark input focus — quiet lift inside the navy palette */
+.dark .login-input:focus,
+.dark .login-input-focused {
+  border-color: rgba(90, 155, 196, 0.3) !important;
+  background: #0c1c30 !important;
+  box-shadow:
+    0 0 0 3px rgba(65, 124, 163, 0.14),
+    0 5px 18px rgba(65, 124, 163, 0.06) !important;
+  transform: translateY(-1px);
+}
+
+.dark .login-input:focus::placeholder {
+  color: rgba(148, 163, 184, 0.75) !important;
+}
+
+.dark .login-input:focus .login-input-icon {
+  color: #94a3b8 !important;
+}
+
+/* ============================================
+   PASSWORD AFFIX WRAPPER — Base (light)
+   ============================================ */
+.ant-input-affix-wrapper:has(.login-input) {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border-radius: 11px !important;
+  height: 48px !important;
+  transition:
+    border-color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.dark .ant-input-affix-wrapper:has(.login-input) {
+  background: #0a1727 !important;
+  border: 1px solid rgba(90, 155, 196, 0.16) !important;
+}
+
+/* Focus states — base (light)
+   border-color is set explicitly to neutralize antd's default
+   bright primary-blue border on .ant-input-affix-wrapper-focused */
+.ant-input-affix-wrapper:has(.login-input):focus-within,
+.ant-input-affix-wrapper-focused:has(.login-input) {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+  box-shadow:
+    0 0 0 3px rgba(65, 124, 163, 0.1),
+    0 2px 8px rgba(65, 124, 163, 0.06) !important;
+}
+
+/* Focus states — dark */
+.dark .ant-input-affix-wrapper:has(.login-input):focus-within,
+.dark .ant-input-affix-wrapper-focused:has(.login-input) {
+  border-color: rgba(90, 155, 196, 0.3) !important;
+  background: #0c1c30 !important;
+  box-shadow:
+    0 0 0 3px rgba(65, 124, 163, 0.14),
+    0 5px 18px rgba(65, 124, 163, 0.06) !important;
+  transform: translateY(-1px);
+}
+
+.dark .ant-input-affix-wrapper:has(.login-input):focus-within .login-input-icon {
+  color: #94a3b8 !important;
+}
+
+/* Placeholder — base (light) */
+.ant-input-affix-wrapper:has(.login-input) .login-input::placeholder {
+  color: rgba(15, 23, 42, 0.35) !important;
+}
+
+.ant-input-affix-wrapper:has(.login-input):focus-within .login-input::placeholder {
+  color: rgba(15, 23, 42, 0.4) !important;
+}
+
+/* Placeholder — dark */
+.dark .ant-input-affix-wrapper:has(.login-input) .login-input::placeholder {
+  color: rgba(148, 163, 184, 0.65) !important;
+}
+
+.dark .ant-input-affix-wrapper:has(.login-input):focus-within .login-input::placeholder {
+  color: rgba(148, 163, 184, 0.75) !important;
+}
+
+/* ============================================
+   SIGN IN BUTTON
+   ============================================ */
+.login-submit-btn {
+  height: 48px !important;
+  border-radius: 11px !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  background: linear-gradient(135deg, #4B8BB5, #417CA3, #376F96) !important;
+  border: none !important;
+  box-shadow:
+    0 6px 20px rgba(65, 124, 163, 0.22),
+    0 1px 3px rgba(65, 124, 163, 0.12) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.login-submit-btn:hover {
+  background: linear-gradient(135deg, #5A9BC4, #4B8BB5, #417CA3) !important;
+  box-shadow:
+    0 8px 28px rgba(65, 124, 163, 0.3),
+    0 1px 3px rgba(65, 124, 163, 0.15) !important;
+  transform: translateY(-2px);
+}
+
+.login-submit-btn:active {
+  transform: translateY(0) !important;
+  box-shadow:
+    0 2px 8px rgba(65, 124, 163, 0.2) !important;
+}
+
+/* Dark button */
+.dark .login-submit-btn {
+  box-shadow:
+    0 4px 16px rgba(65, 124, 163, 0.18),
+    0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dark .login-submit-btn:hover {
+  background: linear-gradient(135deg, #5A9BC4, #4B8BB5, #417CA3) !important;
+  box-shadow:
+    0 8px 28px rgba(65, 124, 163, 0.28),
+    0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+.dark .login-submit-btn:active {
+  transform: translateY(0) !important;
+  box-shadow:
+    0 2px 8px rgba(65, 124, 163, 0.15) !important;
+}
+
+.login-submit-btn:focus-visible {
+  box-shadow:
+    0 0 0 3px rgba(65, 124, 163, 0.3),
+    0 2px 8px rgba(65, 124, 163, 0.3) !important;
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.55;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ============================================
+   ALERT
+   ============================================ */
+.login-alert {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.dark .ant-alert {
+  background: rgba(127, 29, 29, 0.15) !important;
+  border: 1px solid rgba(239, 68, 68, 0.15) !important;
+  border-radius: 10px !important;
+}
+
+.dark .ant-alert .ant-alert-message {
+  color: #fca5a5 !important;
+}
+
+.dark .ant-alert .ant-alert-icon {
+  color: #f87171 !important;
+}
+
+.dark .ant-alert .ant-alert-close-icon {
+  color: #6894b3 !important;
+}
+
+.dark .ant-alert .ant-alert-close-icon:hover {
+  color: #8fb8d4 !important;
+}
+
+/* ============================================
+   FORM VALIDATION
+   ============================================ */
+.dark .ant-form-item-explain-error {
+  color: #f87171 !important;
+}
+
+.dark .ant-form-item-explain-error .anticon {
+  color: #f87171 !important;
+}
+
+/* ============================================
+   CHROME/EDGE AUTOFILL — Base (light)
+   ============================================ */
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:hover,
+.login-input:-webkit-autofill:focus,
+.login-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.95) inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+  caret-color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+.login-input:-webkit-autofill:focus {
+  border-color: rgba(15, 23, 42, 0.2) !important;
+  box-shadow: 0 0 0 3px rgba(65, 124, 163, 0.1), 0 2px 8px rgba(65, 124, 163, 0.06) !important;
+}
+
+.ant-input-affix-wrapper:has(.login-input):-webkit-autofill,
+.ant-input-affix-wrapper:has(.login-input):-webkit-autofill:hover,
+.ant-input-affix-wrapper:has(.login-input):-webkit-autofill:focus,
+.ant-input-affix-wrapper:has(.login-input):-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.95) inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+  caret-color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+.ant-input-affix-wrapper:has(.login-input):-webkit-autofill:focus {
+  border-color: rgba(15, 23, 42, 0.2) !important;
+  box-shadow: 0 0 0 3px rgba(65, 124, 163, 0.1), 0 2px 8px rgba(65, 124, 163, 0.06) !important;
+}
+
+/* ============================================
+   CHROME/EDGE AUTOFILL — Dark
+   ============================================ */
+.dark .login-input:-webkit-autofill,
+.dark .login-input:-webkit-autofill:hover,
+.dark .login-input:-webkit-autofill:focus,
+.dark .login-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #0a1727 inset !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  caret-color: #f1f5f9 !important;
+  border-color: rgba(90, 155, 196, 0.16) !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+.dark .login-input:-webkit-autofill:focus {
+  border-color: rgba(90, 155, 196, 0.3) !important;
+  box-shadow:
+    0 0 0 1000px #0a1727 inset,
+    0 0 0 3px rgba(65, 124, 163, 0.14),
+    0 5px 18px rgba(65, 124, 163, 0.06) !important;
+}
+
+.dark .ant-input-affix-wrapper:has(.login-input):-webkit-autofill,
+.dark .ant-input-affix-wrapper:has(.login-input):-webkit-autofill:hover,
+.dark .ant-input-affix-wrapper:has(.login-input):-webkit-autofill:focus,
+.dark .ant-input-affix-wrapper:has(.login-input):-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #0a1727 inset !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  caret-color: #f1f5f9 !important;
+  border-color: rgba(90, 155, 196, 0.16) !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+.dark .ant-input-affix-wrapper:has(.login-input):-webkit-autofill:focus {
+  border-color: rgba(90, 155, 196, 0.3) !important;
+  box-shadow:
+    0 0 0 1000px #0a1727 inset,
+    0 0 0 3px rgba(65, 124, 163, 0.14),
+    0 5px 18px rgba(65, 124, 163, 0.06) !important;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .login-input,
+  .login-input-icon,
+  .ant-input-affix-wrapper:has(.login-input),
+  .login-submit-btn,
+  .login-forgot-link {
+    transition: none !important;
+  }
+  .login-input:focus,
+  .login-input-focused,
+  .ant-input-affix-wrapper:has(.login-input):focus-within,
+  .ant-input-affix-wrapper-focused:has(.login-input) {
+    transform: none !important;
+  }
+}

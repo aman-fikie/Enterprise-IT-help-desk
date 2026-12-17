@@ -1,0 +1,48 @@
+/* ============================================
+   APP SIDEBAR — Always Dark (Brand-based)
+   ============================================ */
+.app-sidebar {
+  background: linear-gradient(180deg, #0c1a28 0%, #0f2232 40%, #12293a 100%) !important;
+  border-right: 1px solid rgba(65, 124, 163, 0.06) !important;
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.25), 1px 0 0 rgba(65, 124, 163, 0.05);
+}
+.app-sidebar::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; width: 1px; height: 100%;
+  background: linear-gradient(180deg, rgba(65, 124, 163, 0.15) 0%, rgba(65, 124, 163, 0.03) 50%, transparent 100%);
+  pointer-events: none;
+}
+.app-sidebar .ant-menu { background: transparent !important; }
+.app-sidebar .ant-menu-item {
+  color: rgba(255, 255, 255, 0.45) !important;
+  margin: 4px 10px !important;
+  border-radius: 10px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+}
+.app-sidebar .ant-menu-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 0;
+  background: linear-gradient(180deg, #5a9bc4, #417ca3);
+  border-radius: 0 4px 4px 0;
+  transition: height 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+  opacity: 0;
+}
+.app-sidebar .ant-menu-item:hover {
+  color: #e8f1f8 !important;
+  background: linear-gradient(90deg, rgba(65, 124, 163, 0.14) 0%, rgba(65, 124, 163, 0.04) 100%) !important;
+}
+.app-sidebar .ant-menu-item-selected {
+  color: #ffffff !important;
+  background: linear-gradient(90deg, rgba(65, 124, 163, 0.22) 0%, rgba(65, 124, 163, 0.08) 100%) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 12px rgba(65, 124, 163, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.app-sidebar .ant-menu-item-selected::before { height: 20px; opacity: 1; }
+.app-sidebar .ant-menu-item-selected::after { display: none; }
+.app-sidebar .ant-menu-item .ant-menu-item-icon,
+.app-sidebar .ant-menu-item .anticon { color: inherit !important; transition: transform 0.2s ease; }
+.app-sidebar .ant-menu-item:hover .anticon { transform: scale(1.08); }

@@ -1,0 +1,115 @@
+/* ============================================
+   THEME TOGGLE — Premium Enterprise Switch
+   ============================================ */
+
+.theme-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle-track {
+  display: flex;
+  align-items: center;
+  width: 48px;
+  height: 26px;
+  border-radius: 13px;
+  padding: 3px;
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.25s ease;
+  position: relative;
+}
+
+/* Dark track — dark translucent pill */
+.theme-toggle--dark .theme-toggle-track {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Light track — subtle light pill */
+.theme-toggle--light .theme-toggle-track {
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.theme-toggle-track:hover {
+  border-color: rgba(65, 124, 163, 0.4);
+}
+
+.theme-toggle-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark: thumb slides right, brand blue */
+.theme-toggle--dark .theme-toggle-thumb {
+  transform: translateX(22px);
+  background: #417ca3;
+  box-shadow: 0 1px 6px rgba(65, 124, 163, 0.35);
+}
+
+/* Light: thumb slides left, white */
+.theme-toggle--light .theme-toggle-thumb {
+  transform: translateX(0);
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.theme-toggle-icon {
+  font-size: 12px;
+  transition: color 0.25s ease;
+  line-height: 1;
+}
+
+.theme-toggle--light .theme-toggle-icon {
+  color: #f59e0b;
+}
+
+.theme-toggle-icon--active {
+  color: #ffffff !important;
+}
+
+/* Focus ring */
+.theme-toggle:focus-visible .theme-toggle-track {
+  box-shadow: 0 0 0 2px rgba(65, 124, 163, 0.5);
+}
+
+/* Hover lift */
+.theme-toggle:hover .theme-toggle-thumb {
+  transform: translateX(22px) scale(1.06);
+}
+.theme-toggle--light:hover .theme-toggle-thumb {
+  transform: translateX(0) scale(1.06);
+}
+
+/* Active press */
+.theme-toggle:active .theme-toggle-thumb {
+  width: 22px;
+}
+.theme-toggle--dark:active .theme-toggle-thumb {
+  transform: translateX(20px);
+}
+.theme-toggle--light:active .theme-toggle-thumb {
+  transform: translateX(0);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-track,
+  .theme-toggle-thumb,
+  .theme-toggle-icon {
+    transition: none !important;
+  }
+}

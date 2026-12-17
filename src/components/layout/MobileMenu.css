@@ -1,0 +1,6 @@
+/* ============================================
+   MOBILE NAV DRAWER — Always Dark
+   ============================================ */
+.mobile-nav-drawer .ant-drawer-content {
+  background: #0c1a28 !important;
+}

@@ -1,0 +1,457 @@
+/* ============================================
+   AUTH LAYOUT — Split Premium Dark/Light
+   Stage: [ pitch | login card ], centered
+   ============================================ */
+
+/* --- Background (base = light) --- */
+.auth-bg-pattern {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  overflow: hidden;
+  padding: 88px 32px 48px;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  background-color: #f0f4f8;
+  background-image:
+    /* Soft halo behind the stage */
+    radial-gradient(ellipse at 50% 45%, rgba(65, 124, 163, 0.11) 0, transparent 55%),
+    radial-gradient(ellipse at 15% 25%, rgba(65, 124, 163, 0.07) 0, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgba(30, 85, 117, 0.07) 0, transparent 50%);
+}
+
+/* --- Dark: premium layered navy with atmospheric glow --- */
+.dark .auth-bg-pattern {
+  background-color: #07111f;
+  background-image:
+    /* Primary atmospheric glow behind the stage */
+    radial-gradient(
+      circle at 55% 45%,
+      rgba(65, 124, 163, 0.15) 0%,
+      rgba(65, 124, 163, 0.06) 28%,
+      transparent 55%
+    ),
+    /* Secondary ambient glow — upper left */
+    radial-gradient(
+      circle at 18% 22%,
+      rgba(65, 124, 163, 0.08) 0%,
+      transparent 40%
+    ),
+    /* Bottom ambient wash */
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(13, 37, 58, 0.55) 0%,
+      transparent 55%
+    );
+}
+
+/* --- Subtle enterprise grid texture (dark only) --- */
+.auth-texture-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background-image:
+    linear-gradient(rgba(90, 155, 196, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 155, 196, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.dark .auth-texture-overlay {
+  opacity: 1;
+}
+
+/* --- Theme Toggle Position --- */
+.auth-theme-toggle {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 10;
+  animation: authFadeIn 0.5s ease 0.2s both;
+}
+
+/* ============================================
+   CENTERED STAGE
+   margin: auto keeps content reachable when
+   the page scrolls (safe vertical centering)
+   ============================================ */
+.auth-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(340px, 400px);
+  align-items: center;
+  gap: 72px;
+  animation: authStageEnter 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.05s both;
+}
+
+/* ============================================
+   LEFT COLUMN — Project presentation
+   ============================================ */
+.auth-pitch {
+  max-width: 520px;
+  justify-self: end;
+}
+
+/* --- Brand Mark --- */
+.auth-brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.auth-brand-mark--mobile {
+  display: none;
+}
+
+.auth-brand-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #417ca3, #2d6a8f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 24px;
+  box-shadow: 0 4px 16px rgba(65, 124, 163, 0.25);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.auth-brand-icon-box:hover {
+  transform: translateY(-2px);
+}
+
+.dark .auth-brand-icon-box {
+  background: linear-gradient(145deg, #5a9bc4, #417ca3 45%, #2d6a8f);
+  box-shadow:
+    0 8px 25px rgba(65, 124, 163, 0.28),
+    0 0 40px rgba(65, 124, 163, 0.08);
+}
+
+.dark .auth-brand-icon-box:hover {
+  box-shadow:
+    0 12px 32px rgba(65, 124, 163, 0.35),
+    0 0 50px rgba(65, 124, 163, 0.12);
+}
+
+/* --- Brand Name --- */
+.auth-brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: #0f172a;
+  transition: color 0.35s ease;
+}
+
+.dark .auth-brand-name { color: #f1f5f9; }
+
+.auth-brand-sub {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(15, 23, 42, 0.5);
+  transition: color 0.35s ease;
+}
+
+.dark .auth-brand-sub { color: #94a3b8; }
+
+/* --- Headline --- */
+.auth-headline {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 16px 0;
+  letter-spacing: -1px;
+  color: #0f172a;
+  transition: color 0.35s ease;
+}
+
+.dark .auth-headline { color: #f1f5f9; }
+
+.auth-headline-accent {
+  background: linear-gradient(135deg, #417ca3, #2d6a8f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .auth-headline-accent {
+  background: linear-gradient(135deg, #5a9bc4, #8ec5e8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- Headline Description --- */
+.auth-headline-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 36px 0;
+  color: rgba(15, 23, 42, 0.55);
+  transition: color 0.35s ease;
+}
+
+.dark .auth-headline-desc { color: #94a3b8; }
+
+/* --- Feature List --- */
+.auth-feature-list {
+  list-style: none;
+  margin: 0 0 40px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.auth-feature-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  background: rgba(65, 124, 163, 0.1);
+  color: #417ca3;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.dark .auth-feature-icon {
+  background: rgba(65, 124, 163, 0.12);
+  color: #5a9bc4;
+}
+
+.auth-feature-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 1px;
+}
+
+.auth-feature-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1e293b;
+  transition: color 0.35s ease;
+}
+
+.dark .auth-feature-title { color: #e2e8f0; }
+
+.auth-feature-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(15, 23, 42, 0.5);
+  transition: color 0.35s ease;
+}
+
+.dark .auth-feature-desc { color: #94a3b8; }
+
+/* --- Stats Strip --- */
+.auth-stats {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  transition: border-color 0.35s ease;
+}
+
+.dark .auth-stats {
+  border-top-color: rgba(90, 155, 196, 0.14);
+}
+
+.auth-stat {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.auth-stat + .auth-stat {
+  padding-left: 24px;
+  border-left: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dark .auth-stat + .auth-stat {
+  border-left-color: rgba(90, 155, 196, 0.14);
+}
+
+.auth-stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #417ca3;
+  line-height: 1.2;
+  transition: color 0.35s ease;
+}
+
+.dark .auth-stat-value { color: #5a9bc4; }
+
+.auth-stat-label {
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.45);
+  margin-top: 2px;
+  transition: color 0.35s ease;
+}
+
+.dark .auth-stat-label { color: #64748b; }
+
+/* ============================================
+   RIGHT COLUMN — Login card
+   ============================================ */
+.auth-card-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  border-radius: 20px;
+  padding: 40px 36px;
+  box-shadow:
+    0 24px 64px rgba(15, 23, 42, 0.09),
+    0 1px 3px rgba(15, 23, 42, 0.05),
+    0 0 0 1px rgba(65, 124, 163, 0.04);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Card: top accent line */
+.auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #417ca3, transparent);
+  border-radius: 0 0 4px 4px;
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+
+/* Dark: premium elevated card surface */
+.dark .auth-card {
+  background: linear-gradient(160deg, rgba(20, 36, 56, 0.97) 0%, rgba(13, 28, 45, 0.97) 100%);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(90, 155, 196, 0.16);
+  border-radius: 22px;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.45),
+    0 0 45px rgba(65, 124, 163, 0.07),
+    inset 0 1px 0 rgba(90, 155, 196, 0.08);
+}
+
+.dark .auth-card::before {
+  opacity: 0.65;
+}
+
+/* --- Legal line under the card --- */
+.auth-legal {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: rgba(15, 23, 42, 0.4);
+  transition: color 0.35s ease;
+}
+
+.dark .auth-legal { color: #64748b; }
+
+/* ============================================
+   ENTRANCE ANIMATIONS
+   ============================================ */
+@keyframes authStageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes authFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 992px) {
+  .auth-pitch { display: none; }
+
+  .auth-stage {
+    grid-template-columns: minmax(0, 400px);
+    justify-content: center;
+    gap: 0;
+  }
+
+  .auth-brand-mark--mobile {
+    display: flex;
+    margin-bottom: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-bg-pattern {
+    padding: 76px 16px 32px;
+  }
+  .auth-card {
+    padding: 32px 22px;
+    border-radius: 18px;
+  }
+  .dark .auth-card {
+    border-radius: 20px;
+  }
+  .auth-theme-toggle {
+    top: 14px;
+    right: 14px;
+  }
+}
+
+/* Short viewports (landscape phones) — tighten the stack */
+@media (max-height: 640px) {
+  .auth-bg-pattern { padding-top: 72px; }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .auth-stage,
+  .auth-theme-toggle {
+    animation: none !important;
+  }
+  .auth-bg-pattern,
+  .auth-texture-overlay,
+  .auth-card,
+  .auth-brand-icon-box {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,20 @@
+/* ============================================
+   TICKET STATUS CONTROL
+   ============================================ */
+.ticket-status-control {
+  border-radius: 12px;
+  margin-bottom: 24px;
+  background: #f0f5ff;
+  border: 1px solid #adc6ff;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.dark .ticket-status-control {
+  background: rgba(65, 124, 163, 0.08);
+  border: 1px solid rgba(65, 124, 163, 0.15);
+}
+.ticket-status-control-label {
+  color: #1d39c4;
+}
+.dark .ticket-status-control-label {
+  color: #91caff;
+}
